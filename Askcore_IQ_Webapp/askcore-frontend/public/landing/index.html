@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskCore — AI-Powered Enterprise Search & Unified Knowledge Platform</title>
+  <meta name="description" content="Connect your SQL databases, PDFs, and Google Drive. Ask questions in plain English and get instant verified answers with zero SQL required.">
+  <meta name="theme-color" content="#0A84FF">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=2.2">
+</head>
+<body>
+
+  <!-- Ambient Aurora Mesh Background matching 3D visual canvas -->
+  <div class="mesh-aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-1"></div>
+    <div class="aurora-blob aurora-2"></div>
+    <div class="aurora-blob aurora-3"></div>
+  </div>
+
+  <!-- ── NAVIGATION BAR ─────────────────────────────────────────────────── -->
+  <nav class="navbar" id="main-navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="brand-logo" id="brand-logo">
+        <div class="brand-icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+          </svg>
+        </div>
+        <span>AskCore</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#security" class="nav-link">Security</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <!-- Theme Switcher Button -->
+        <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle color theme" aria-label="Toggle dark/light mode">
+          <svg id="theme-sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="theme-moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <a href="#cta" class="btn btn-primary btn-sm btn-nav-cta">Start Free Trial</a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile navigation" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <svg id="mobile-close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer Backdrop -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#hero" class="mobile-nav-link nav-link">Home</a>
+    <a href="#features" class="mobile-nav-link nav-link">Features</a>
+    <a href="#how-it-works" class="mobile-nav-link nav-link">How It Works</a>
+    <a href="#security" class="mobile-nav-link nav-link">Security</a>
+    <a href="#faq" class="mobile-nav-link nav-link">FAQ</a>
+    <a href="#cta" class="btn btn-primary btn-mobile-cta" style="margin-top: 8px;">Start Free Trial</a>
+  </div>
+
+  <!-- ── HERO SECTION ───────────────────────────────────────────────────── -->
+  <header class="hero-section" id="hero">
+    <div class="container hero-grid">
+      <!-- Left: Simple Product Value Proposition -->
+      <div class="hero-content">
+        <div class="glass-pill hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span>Enterprise search made simple</span>
+        </div>
+
+        <h1 class="hero-title">
+          All your company's data. <br>
+          <span class="gradient-text">Accessible</span> in seconds.
+        </h1>
+
+        <p class="hero-description">
+          AskCore securely connects your <strong>live databases</strong>, <strong>company documents</strong>, and <strong>Google Drive folders</strong>. Ask questions in plain English and get instant answers — without writing SQL or digging through folders.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#cta" class="btn btn-gradient btn-lg">
+            <span>Start 14-Day Free Trial</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#features" class="btn btn-secondary btn-lg">
+            <span>Explore Features</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Quick Proof Metrics -->
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <h4>10x</h4>
+            <p>Faster Answers</p>
+          </div>
+          <div class="metric-item">
+            <h4>100%</h4>
+            <p>Read-Only &amp; Safe</p>
+          </div>
+          <div class="metric-item">
+            <h4>Zero</h4>
+            <p>SQL Code Needed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real App Visual Showcase & Floating Glass Badges -->
+      <div class="hero-visual-wrapper">
+        <!-- Floating Top Badge -->
+        <div class="floating-badge chip-top">
+          <div class="chip-icon" style="background: rgba(52, 199, 89, 0.15); color: var(--success);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="chip-text">
+            <h5>AST Safety Guard</h5>
+            <p>100% Read-Only Protected</p>
+          </div>
+        </div>
+
+        <!-- Main Product Screenshot Frame -->
+        <div class="hero-image-card">
+          <img src="assets/images/dashboard-preview.jpg" alt="AskCore AI Search Dashboard showing SQL query results, visual chart, and safety check" width="1280" height="720" loading="eager">
+        </div>
+
+        <!-- Floating Bottom Badge -->
+        <div class="floating-badge chip-bottom">
+          <div class="chip-icon" style="background: rgba(0, 122, 255, 0.15); color: var(--primary);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </div>
+          <div class="chip-text">
+            <h5>Semantic RAG Search</h5>
+            <p>PDFs, Spreadsheets &amp; Drive</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── "BEFORE VS AFTER" — THE PROBLEM WE SOLVE IN SIMPLE WORDS ────────── -->
+  <section class="section" id="comparison">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Why Teams Choose AskCore</span>
+        <h2 class="section-title">Stop wasting hours looking for company data</h2>
+        <p class="section-subtitle">
+          In most companies, finding an answer means filing tickets with data engineers or skimming dozens of outdated PDF folders. Here is how AskCore transforms your workday:
+        </p>
+      </div>
+
+      <div class="comparison-grid">
+        <!-- The Frustrating Old Way -->
+        <div class="glass-card comparison-card old-way">
+          <div class="comparison-header">
+            <div class="comparison-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.25rem;">The Old, Painful Way</h3>
+              <p class="text-muted" style="font-size: 0.8125rem;">Slow, technical barriers, and lost context</p>
+            </div>
+          </div>
+          <ul class="comparison-list">
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span><strong>Waiting 3–5 days</strong> for a data engineer to write a custom SQL report.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span><strong>Digging through 50 folders</strong> in Google Drive trying to guess which PDF has the newest version.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span><strong>Fear of breaking databases</strong> when querying live production tables.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              <span><strong>No access controls:</strong> sensitive salaries or contracts stored where anyone can open them.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- The AskCore Way -->
+        <div class="glass-card comparison-card new-way">
+          <div class="comparison-header">
+            <div class="comparison-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.25rem;">The AskCore Way</h3>
+              <p class="text-muted" style="font-size: 0.8125rem;">Instant answers, zero code, complete safety</p>
+            </div>
+          </div>
+          <ul class="comparison-list">
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span><strong>Answers in 2 seconds:</strong> Ask in plain English and receive instant tables and charts.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span><strong>Exact page citations:</strong> See the exact sentence and page number where every answer came from.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span><strong>100% Read-Only Safety:</strong> Built-in AST guard physically blocks any database deletion or edit.</span>
+            </li>
+            <li class="comparison-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span><strong>Granular Role Permissions:</strong> Team members only see the exact data they are authorized to view.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3 CORE PRODUCT SUPERPOWERS ──────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Capabilities</span>
+        <h2 class="section-title">Three ways AskCore powers your team</h2>
+        <p class="section-subtitle">
+          Everything you need to turn your fragmented company files and databases into a single, intelligent knowledge hub.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- Superpower 1: SQL Assistant -->
+        <div class="glass-card pillar-card">
+          <div class="pillar-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>
+            </svg>
+          </div>
+          <h3>Talk to your SQL databases</h3>
+          <p>
+            No need to learn SQL code or ask engineers for queries. Type questions like <em>"What were our top 5 customer accounts by revenue in June?"</em> and receive clean tables and trends immediately.
+          </p>
+          <div class="pillar-tag-list">
+            <span class="pillar-tag">Postgres &amp; MySQL</span>
+            <span class="pillar-tag">AST Safety Guard</span>
+            <span class="pillar-tag">Read-Only Enforced</span>
+          </div>
+        </div>
+
+        <!-- Superpower 2: Document RAG Search -->
+        <div class="glass-card pillar-card">
+          <div class="pillar-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+            </svg>
+          </div>
+          <h3>Search PDFs and internal docs</h3>
+          <p>
+            Upload your company handbooks, pitch decks, policy guides, and contracts. AskCore searches deep inside files, retrieves the exact paragraph, and provides direct page citations.
+          </p>
+          <div class="pillar-tag-list">
+            <span class="pillar-tag">pgvector Semantic Search</span>
+            <span class="pillar-tag">PDF / DOCX / XLSX</span>
+            <span class="pillar-tag">Source Citations</span>
+          </div>
+        </div>
+
+        <!-- Superpower 3: Google Drive Sync -->
+        <div class="glass-card pillar-card">
+          <div class="pillar-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
+            </svg>
+          </div>
+          <h3>Auto-sync Google Drive folders</h3>
+          <p>
+            Connect your shared team folders once. Whenever a teammate adds or updates a file on Google Drive, AskCore syncs it in the background so your AI assistant always knows the latest facts.
+          </p>
+          <div class="pillar-tag-list">
+            <span class="pillar-tag">OAuth 2.0 Secure</span>
+            <span class="pillar-tag">Background Workers</span>
+            <span class="pillar-tag">Automatic Updates</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ── 4-STEP "HOW IT WORKS" ──────────────────────────────────────────── -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Step-by-Step</span>
+        <h2 class="section-title">How it works in 4 simple steps</h2>
+        <p class="section-subtitle">
+          Getting your team set up takes less than 5 minutes. No complex software engineers required.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="glass-card step-card">
+          <div class="step-number">1</div>
+          <h4>Connect your data</h4>
+          <p>
+            Connect your PostgreSQL or MySQL database in 1 click, authorize Google Drive, or simply drag and drop your PDFs and spreadsheets.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card step-card">
+          <div class="step-number">2</div>
+          <h4>Auto security &amp; indexing</h4>
+          <p>
+            AskCore reads your schemas and documents, turns them into private semantic vectors, and applies your team role permissions.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card step-card">
+          <div class="step-number">3</div>
+          <h4>Ask in plain English</h4>
+          <p>
+            Anyone on your team can type normal questions into the web chat or internal API without knowing SQL or complex syntax.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="glass-card step-card">
+          <div class="step-number">4</div>
+          <h4>Get verified answers</h4>
+          <p>
+            Receive live charts, data tables, and direct paragraph citations with complete confidence and zero risk of database corruption.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ENTERPRISE-GRADE SECURITY & TRUST ──────────────────────────────── -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Security &amp; Governance</span>
+        <h2 class="section-title">Built with strict enterprise safeguards</h2>
+        <p class="section-subtitle">
+          Your company data stays 100% private. We treat security and access control as the number one priority.
+        </p>
+      </div>
+
+      <div class="security-grid">
+        <!-- Pillar 1 -->
+        <div class="glass-card security-card">
+          <div class="security-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h4>Read-Only AST Guard</h4>
+          <p>
+            Queries are converted into syntax trees and checked. Any destructive commands like <code>DROP</code>, <code>DELETE</code>, or <code>UPDATE</code> are blocked instantly.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="glass-card security-card">
+          <div class="security-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h4>Granular Role Access</h4>
+          <p>
+            Define custom roles. Sales reps only query CRM tables; finance managers see revenue data; interns only access public documentation.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="glass-card security-card">
+          <div class="security-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h4>Zero Model Training</h4>
+          <p>
+            Your private files and queries are never used to train public AI models. Everything is strictly segregated in your company's private tenant.
+          </p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="glass-card security-card">
+          <div class="security-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+            </svg>
+          </div>
+          <h4>Developer API Keys</h4>
+          <p>
+            Want to bring AskCore into your internal portal or custom Slack bot? Generate scoped REST API tokens with individual rate limits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ── FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION) ──────────────────────── -->
+  <section class="section" id="faq">
+    <div class="container container-narrow">
+      <div class="section-header">
+        <span class="section-tag">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">
+          Clear, jargon-free answers to common questions about AskCore.
+        </p>
+      </div>
+
+      <div class="faq-wrap">
+        <!-- Q1 -->
+        <div class="faq-item active">
+          <button class="faq-question">
+            <span>Do my team members need to know how to code or write SQL?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Not at all! AskCore was specifically designed so anyone — whether in sales, marketing, operations, finance, or executive leadership — can ask questions in conversational, everyday English. You don't need any technical coding background whatsoever.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can AskCore accidentally change, delete, or break my live database?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              No. We enforce strict read-only execution at the abstract syntax tree (AST) level. Every query is physically verified before execution. Any statements containing write operations like <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, or <code>DROP</code> are instantly blocked. Your live production databases remain completely safe and untouched.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What document and file formats can I upload?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              AskCore supports PDF documents, Microsoft Word (DOCX), Excel spreadsheets (XLSX, CSV), PowerPoint decks (PPTX), Plain Text (TXT), and Markdown. The platform parses tables, text chunks, and metadata so you can search across diverse document types effortlessly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can employees see private documents they aren't supposed to?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              No. Our Role-Based Access Control (RBAC) allows administrators to assign granular permissions. For example, an employee with the "Sales" role will only be able to query customer tables and product collateral, while financial compensation files and executive board decks remain completely hidden and unsearchable to them.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How does the Google Drive sync work? Will it slow down our drive?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Google Drive connects via secure Google OAuth. Our asynchronous Celery background workers run incremental sync checks without consuming any bandwidth on your local computer. Whenever a file is modified, only the changed sections are re-indexed into pgvector, keeping your system ultra-fast and up to date.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is our confidential company data used to train public AI models?</span>
+            <div class="faq-toggle-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Never. We maintain a zero-data-retention training policy. Your databases, files, and queries are private to your dedicated workspace and are never shared or used to train external or public models.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CALL TO ACTION BANNER ────────────────────────────────────── -->
+  <section class="section" id="cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="cta-title">Ready to turn your company's data into instant answers?</h2>
+        <p class="cta-subtitle">
+          Join modern teams who have eliminated data bottlenecks. Connect your first database or documents in less than 5 minutes.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary btn-lg">
+            <span>Start 14-Day Free Trial</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#features" class="btn btn-secondary btn-lg">
+            <span>Explore Features</span>
+          </a>
+        </div>
+
+        <div class="cta-guarantee">
+          <span>✓ No credit card required</span>
+          <span>✓ 14-day full feature trial</span>
+          <span>✓ SOC2 compliant encryption</span>
+          <span>✓ Read-only safe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── COMPREHENSIVE FOOTER ───────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Col -->
+        <div class="footer-brand">
+          <div class="brand-logo" style="margin-bottom: 8px;">
+            <div class="brand-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+            </div>
+            <span>AskCore</span>
+          </div>
+          <p>
+            The unified enterprise AI search platform that safely bridges your databases, internal documents, and Google Drive for instant, verifiable team knowledge.
+          </p>
+        </div>
+
+        <!-- Col 1: Product -->
+        <div class="footer-col">
+          <h5>Product</h5>
+          <ul class="footer-links">
+            <li><a href="#features" class="footer-link">SQL Assistant</a></li>
+            <li><a href="#features" class="footer-link">Document RAG</a></li>
+            <li><a href="#features" class="footer-link">Google Drive Sync</a></li>
+            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Security & Platform -->
+        <div class="footer-col">
+          <h5>Security</h5>
+          <ul class="footer-links">
+            <li><a href="#security" class="footer-link">AST Safety Guard</a></li>
+            <li><a href="#security" class="footer-link">Role-Based Access</a></li>
+            <li><a href="#security" class="footer-link">Zero Data Training</a></li>
+            <li><a href="#security" class="footer-link">API Keys &amp; Webhooks</a></li>
+            <li><a href="#faq" class="footer-link">Compliance &amp; Privacy</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Resources -->
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Documentation</a></li>
+            <li><a href="#" class="footer-link">API Reference</a></li>
+            <li><a href="#" class="footer-link">System Status</a></li>
+            <li><a href="#" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 AskCore Platform. All rights reserved.
+        </div>
+        <div class="status-pill">
+          <span class="pulse-indicator"></span>
+          <span>All Systems Operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js?v=2.0"></script>
+</body>
+</html>
