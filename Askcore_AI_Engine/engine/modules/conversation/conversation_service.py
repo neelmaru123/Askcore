@@ -167,7 +167,7 @@ class ConversationService:
                             assistant.cache_version
                         )
                     else:
-                        logger.info(
+                        self.logger.info(
                             f"Skipping cache write for non-cacheable query: {payload.content!r}"
                         )
             except Exception as e:

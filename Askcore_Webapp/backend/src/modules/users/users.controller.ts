@@ -1,4 +1,5 @@
-import { Controller, Get, Patch, Param, Body, Req } from '@nestjs/common';
+import { Controller, Get, Patch, Param, Body, Req, UseGuards } from '@nestjs/common';
+import { AdminRoleGuard } from '../../common/guards/admin-role.guard';
 import { UsersService } from './users.service';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto';
 import { User } from './entities/user.entity';
@@ -17,6 +18,7 @@ import type { Request } from 'express';
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
+  @UseGuards(AdminRoleGuard)
   @Get()
   @ApiOperation({ summary: 'Get all users' })
   @ApiResponse({ status: 200, description: 'Return all users.' })
@@ -37,6 +39,7 @@ export class UsersController {
     return await this.usersService.findById(userId);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Patch(':id')
   @ApiOperation({ summary: 'Update user' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })
@@ -48,6 +51,7 @@ export class UsersController {
     return this.usersService.update(id, body);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Patch(':id/role')
   @ApiOperation({ summary: 'Update user role' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })

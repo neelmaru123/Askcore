@@ -1,0 +1,38 @@
+# Stage 1: Build static Next.js Control Panel UI
+FROM node:20-slim AS frontend-builder
+WORKDIR /build
+COPY cpanel/package.json cpanel/package-lock.json ./
+RUN npm ci
+COPY cpanel ./
+ARG NEXT_PUBLIC_API_URL=/api/v1
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+RUN npm run build
+
+# Stage 2: Lightweight Python FastAPI runtime (uses external Neon Postgres)
+FROM python:3.11-slim
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir poetry
+
+COPY pyproject.toml poetry.lock ./
+RUN poetry config virtualenvs.create false \
+    && poetry install --no-interaction --no-ansi --no-root --without dev
+
+COPY --from=frontend-builder /build/out /app/cpanel/out
+COPY engine /app/engine
+COPY shared /app/shared
+COPY main.py /app/main.py
+COPY alembic.ini /app/alembic.ini
+
+EXPOSE 8000
+
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

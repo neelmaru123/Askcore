@@ -18,7 +18,9 @@ class SemanticCacheService:
             import redis.asyncio as aioredis
             from engine.shared.config import get_settings
             settings = get_settings()
-            redis_url = getattr(settings, "REDIS_URL", "redis://localhost:6379/0")
+            redis_url = getattr(settings, "REDIS_URL", "")
+            if not redis_url or (settings.ENV != "local" and redis_url.startswith("redis://localhost")):
+                return None
             return aioredis.from_url(redis_url, encoding="utf-8", decode_responses=True)
         except Exception as e:
             logger.debug(f"Redis unavailable for semantic cache: {e}")
@@ -44,7 +46,7 @@ class SemanticCacheService:
         if redis_client:
             try:
                 embedding_hash = hashlib.md5(str([round(v, 4) for v in query_embedding[:10]]).encode()).hexdigest()
-                redis_key = f"semcache:{assistant_id}:{cache_version}:{embedding_hash}"
+                redis_key = f"askcore:semcache:{assistant_id}:{cache_version}:{embedding_hash}"
                 cached_data = await redis_client.get(redis_key)
                 if cached_data:
                     parsed = json.loads(cached_data)

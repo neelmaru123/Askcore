@@ -254,8 +254,9 @@ class DriveSearchTool(BaseTool):
     ) -> List[Dict[str, Any]]:
         try:
             import asyncpg
+            from engine.shared.db.session import to_asyncpg_dsn
 
-            conn_str = self._db_url.replace("postgresql+asyncpg://", "postgresql://")
+            conn_str = to_asyncpg_dsn(self._db_url)
             vector_literal = "[" + ",".join(str(v) for v in query_vector) + "]"
 
             vector_weight = float(self._hybrid_vector_weight)
@@ -350,8 +351,9 @@ class DriveSearchTool(BaseTool):
     ) -> List[Dict[str, Any]]:
         try:
             import asyncpg
+            from engine.shared.db.session import to_asyncpg_dsn
 
-            conn_str = self._db_url.replace("postgresql+asyncpg://", "postgresql://")
+            conn_str = to_asyncpg_dsn(self._db_url)
             sql = """
                 SELECT
                     dc.text,

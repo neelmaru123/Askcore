@@ -286,7 +286,9 @@ class RAGSearchTool(BaseTool):
     # ─────────────────────────────────────────────────────────────────────────
 
     def _get_conn_str(self) -> str:
-        return self._db_url.replace("postgresql+asyncpg://", "postgresql://")
+        from engine.shared.db.session import to_asyncpg_dsn
+
+        return to_asyncpg_dsn(self._db_url)
 
     async def _get_pool(self) -> asyncpg.Pool:
         """Shared pool — ONLY safe from _arun() (same event loop)."""
@@ -1052,6 +1054,8 @@ class RAGSearchTool(BaseTool):
         top_k: int,
         similarity_threshold: float,
         use_pool: bool = True,
+        source_type: Optional[str] = None,
+        data_source_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Execute parallel multi-query vector search with RRF merge.
@@ -1080,6 +1084,8 @@ class RAGSearchTool(BaseTool):
                 top_k=fetch_k,
                 threshold=similarity_threshold,
                 use_pool=use_pool,
+                source_type=source_type,
+                data_source_id=data_source_id,
             )
             for i, vec in enumerate(vectors)
         ]
@@ -1112,6 +1118,8 @@ class RAGSearchTool(BaseTool):
         top_k: int,
         similarity_threshold: float,
         use_pool: bool = True,
+        source_type: Optional[str] = None,
+        data_source_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Phase 1 multi-query search with Reciprocal Rank Fusion.
@@ -1122,6 +1130,7 @@ class RAGSearchTool(BaseTool):
         3. Fallback to keyword search if no vector results at all
         """
         search_start = time.perf_counter()
+        self._ensure_initialized()
         base_queries = await self._preprocess_query_fast(query)
         expansion_task = asyncio.create_task(
             self._expand_query_variants_async(base_queries)
@@ -1133,6 +1142,8 @@ class RAGSearchTool(BaseTool):
             top_k=top_k,
             similarity_threshold=similarity_threshold,
             use_pool=use_pool,
+            source_type=source_type,
+            data_source_id=data_source_id,
         )
 
         if not primary_chunks:
@@ -1166,6 +1177,8 @@ class RAGSearchTool(BaseTool):
             top_k=top_k,
             similarity_threshold=similarity_threshold,
             use_pool=use_pool,
+            source_type=source_type,
+            data_source_id=data_source_id,
         )
 
         final_chunks = self._reciprocal_rank_fusion(
@@ -1198,8 +1211,11 @@ class RAGSearchTool(BaseTool):
         query: str = "",
         top_k: int = 5,
         similarity_threshold: float = 0.3,
+        data_source_id: Optional[str] = None,
+        source_type: Optional[str] = None,
         run_manager: Any = None,
         ctx: ToolContext = None,
+        **kwargs: Any,
     ) -> str:
         """Async path — FastAPI / async context. Uses shared pool."""
         self._ensure_initialized()
@@ -1208,7 +1224,13 @@ class RAGSearchTool(BaseTool):
             "[RAGSearchTool] _arun query=%r org=%s", query[:80], organization_id
         )
         chunks = await self._search_async(
-            query, organization_id, top_k, similarity_threshold, use_pool=True
+            query,
+            organization_id,
+            top_k,
+            similarity_threshold,
+            use_pool=True,
+            source_type=source_type,
+            data_source_id=data_source_id,
         )
         return self._format_results(query, chunks)
 
@@ -1217,8 +1239,11 @@ class RAGSearchTool(BaseTool):
         query: str = "",
         top_k: int = 5,
         similarity_threshold: float = 0.3,
+        data_source_id: Optional[str] = None,
+        source_type: Optional[str] = None,
         run_manager: Any = None,
         ctx: ToolContext = None,
+        **kwargs: Any,
     ) -> str:
         """
         Sync path — LangGraph worker thread.
@@ -1235,7 +1260,13 @@ class RAGSearchTool(BaseTool):
 
             chunks = asyncio.run(
                 self._search_async(
-                    query, organization_id, top_k, similarity_threshold, use_pool=False
+                    query,
+                    organization_id,
+                    top_k,
+                    similarity_threshold,
+                    use_pool=False,
+                    source_type=source_type,
+                    data_source_id=data_source_id,
                 )
             )
 

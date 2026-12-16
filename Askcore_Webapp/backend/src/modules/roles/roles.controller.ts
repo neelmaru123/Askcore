@@ -6,7 +6,9 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
+import { AdminRoleGuard } from '../../common/guards/admin-role.guard';
 import { RolesService } from './roles.service';
 import { CreateRoleDto } from './dto/create-role.dto';
 import { UpdateRoleDto } from './dto/update-role.dto';
@@ -24,6 +26,7 @@ import {
 export class RolesController {
   constructor(private readonly rolesService: RolesService) {}
 
+  @UseGuards(AdminRoleGuard)
   @Post()
   @ApiOperation({ summary: 'Create a new role' })
   @ApiResponse({ status: 201, description: 'Role successfully created.' })
@@ -33,6 +36,7 @@ export class RolesController {
     return this.rolesService.create(createRoleDto);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Get()
   @ApiOperation({ summary: 'Get all roles' })
   @ApiResponse({ status: 200, description: 'Return all roles.' })
@@ -41,6 +45,7 @@ export class RolesController {
     return this.rolesService.findAll();
   }
 
+  @UseGuards(AdminRoleGuard)
   @Get(':id')
   @ApiOperation({ summary: 'Get a role by id' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })
@@ -61,6 +66,7 @@ export class RolesController {
     return this.rolesService.findAssistantsByRole(id);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Patch(':id')
   @ApiOperation({ summary: 'Update a role' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })
@@ -72,6 +78,7 @@ export class RolesController {
     return this.rolesService.update(id, updateRoleDto);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a role' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })

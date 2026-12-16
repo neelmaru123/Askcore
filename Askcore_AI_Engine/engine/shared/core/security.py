@@ -70,12 +70,13 @@ class JWTService:
 
     def set_auth_cookies(self, response: __import__('fastapi').Response, access_token: str, refresh_token: str):
         """Attach access and refresh tokens to response cookies."""
+        is_prod = settings.ENV != "local"
         # Access token cookie
         response.set_cookie(
             key="access_token",
             value=access_token,
             httponly=True,
-            secure=False,
+            secure=is_prod,
             samesite="lax",
             path="/",
             max_age=self.expiry * 60,  # Convert minutes to seconds
@@ -86,7 +87,7 @@ class JWTService:
             key="refresh_token",
             value=refresh_token,
             httponly=True,
-            secure=False,
+            secure=is_prod,
             samesite="lax",
             path="/",
             max_age=self.refresh_expiry_days * 24 * 60 * 60,  # Convert days to seconds
@@ -94,8 +95,9 @@ class JWTService:
 
     def clear_auth_cookies(self, response: __import__('fastapi').Response):
         """Clear auth cookies on logout."""
-        response.delete_cookie("access_token", httponly=True, secure=False, samesite="lax", path="/")
-        response.delete_cookie("refresh_token", httponly=True, secure=False, samesite="lax", path="/")
+        is_prod = settings.ENV != "local"
+        response.delete_cookie("access_token", httponly=True, secure=is_prod, samesite="lax", path="/")
+        response.delete_cookie("refresh_token", httponly=True, secure=is_prod, samesite="lax", path="/")
 
     @staticmethod
     def verify_password(plain_password: str, hashed_password: str) -> bool:

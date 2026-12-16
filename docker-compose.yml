@@ -1,0 +1,41 @@
+name: askcore
+
+services:
+  askcore-db:
+    build:
+      context: ./Askcore_AI_Engine
+      dockerfile: infra/docker/Dockerfile.postgres
+    image: enterpriseiq-postgres-pgvector:15
+    container_name: askcore-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: enterprise_engine
+    ports:
+      - "5434:5432"
+    volumes:
+      - docker_pgdata:/var/lib/postgresql/data
+      - ./Askcore_AI_Engine/infra/docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+
+  askcore-redis:
+    image: redis:7-alpine
+    container_name: askcore-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - docker_redisdata:/data
+
+  askcore-webapp-redis:
+    image: redis:7-alpine
+    container_name: askcore-webapp-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - askcore_webapp_redisdata:/data
+
+volumes:
+  docker_pgdata:
+    external: true
+  docker_redisdata:
+    external: true
+  askcore_webapp_redisdata:

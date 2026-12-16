@@ -6,7 +6,9 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
+import { AdminRoleGuard } from '../../common/guards/admin-role.guard';
 import { AssistantsService } from './assistants.service';
 import { CreateAssistantDto } from './dto/create-assistant.dto';
 import { UpdateAssistantDto } from './dto/update-assistant.dto';
@@ -24,6 +26,7 @@ import {
 export class AssistantsController {
   constructor(private readonly assistantsService: AssistantsService) {}
 
+  @UseGuards(AdminRoleGuard)
   @Post('sync')
   @ApiOperation({ summary: 'Sync assistants from askcore_ai' })
   @ApiResponse({ status: 200, description: 'Assistants successfully synced.' })
@@ -32,6 +35,7 @@ export class AssistantsController {
     return this.assistantsService.syncAssistants();
   }
 
+  @UseGuards(AdminRoleGuard)
   @Post()
   @ApiOperation({ summary: 'Create a new assistant' })
   @ApiResponse({ status: 201, description: 'Assistant successfully created.' })
@@ -59,6 +63,7 @@ export class AssistantsController {
     return this.assistantsService.findOne(id);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Patch(':id')
   @ApiOperation({ summary: 'Update an assistant' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })
@@ -73,6 +78,7 @@ export class AssistantsController {
     return this.assistantsService.update(id, updateAssistantDto);
   }
 
+  @UseGuards(AdminRoleGuard)
   @Delete(':id')
   @ApiOperation({ summary: 'Delete an assistant' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })

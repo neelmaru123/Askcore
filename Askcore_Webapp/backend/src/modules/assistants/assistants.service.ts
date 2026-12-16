@@ -146,7 +146,7 @@ export class AssistantsService {
       added.push(remoteAst.assistant_name);
 
       const adminRole = await this.rolesRepository.findOne({
-        where: { role_code: 'admin' },
+        where: { role_code: 'ADMIN' },
       });
       if (adminRole) {
         adminRole.assistant_ids = [
